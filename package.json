@@ -1,0 +1,16 @@
+{
+  "name": "registro_eventos",
+  "version": "1.0.0",
+  "description": "Formulario web para registro de eventos con estilos y validaciones JavaScript separadas.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "javascript",
+    "html",
+    "css",
+    "formularios",
+    "validaciones"
+  ],
+  "license": "ISC"
+}

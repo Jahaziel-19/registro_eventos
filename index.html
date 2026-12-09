@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Eventos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="card-header">
+          <h1>Registro de Asistentes</h1>
+          <p>Completa tus datos para reservar tu lugar en el evento.</p>
+        </header>
+
+        <form id="registro-form" novalidate>
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Ej. Ana María López"
+              autocomplete="name"
+              required
+            />
+            <p class="error-message" id="error-nombre" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="correo">Correo electrónico *</label>
+              <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="ana@ejemplo.com"
+                autocomplete="email"
+                required
+              />
+              <p class="error-message" id="error-correo" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono (10 dígitos) *</label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                placeholder="55 1234 5678"
+                autocomplete="tel"
+                required
+              />
+              <p class="error-message" id="error-telefono" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <fieldset class="form-group">
+            <legend>Intereses en el evento *</legend>
+            <div class="options-grid">
+              <label class="option-item">
+                <input type="checkbox" name="intereses" value="Tecnología" />
+                <span>Tecnología</span>
+              </label>
+              <label class="option-item">
+                <input type="checkbox" name="intereses" value="Negocios" />
+                <span>Negocios</span>
+              </label>
+              <label class="option-item">
+                <input type="checkbox" name="intereses" value="Diseño" />
+                <span>Diseño UX/UI</span>
+              </label>
+              <label class="option-item">
+                <input type="checkbox" name="intereses" value="Marketing" />
+                <span>Marketing</span>
+              </label>
+              <label class="option-item">
+                <input type="checkbox" name="intereses" value="Inteligencia Artificial" />
+                <span>Inteligencia Artificial</span>
+              </label>
+            </div>
+            <p class="error-message" id="error-intereses" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>Horario preferido *</legend>
+            <div class="options-row">
+              <label class="option-item">
+                <input type="radio" name="horario" value="Mañana" />
+                <span>Mañana (09:00 - 13:00)</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="horario" value="Tarde" />
+                <span>Tarde (14:00 - 18:00)</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="horario" value="Noche" />
+                <span>Noche (18:30 - 21:00)</span>
+              </label>
+            </div>
+            <p class="error-message" id="error-horario" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fecha">Fecha del evento *</label>
+              <input type="date" id="fecha" name="fecha" required />
+              <p class="error-message" id="error-fecha" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="archivo">Identificación oficial (opcional)</label>
+              <input
+                type="file"
+                id="archivo"
+                name="archivo"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
+              <p class="hint">Formatos permitidos: PDF, JPG o PNG (máx. 2 MB).</p>
+              <p class="error-message" id="error-archivo" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">Registrarse al evento</button>
+            <button type="reset" class="btn-secondary" id="reset-btn">Limpiar</button>
+          </div>
+        </form>
+
+        <section id="resultado" class="resultado hidden" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
